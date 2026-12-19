@@ -80,3 +80,18 @@ body.rpt-placing #board { cursor: crosshair !important; }
 .rpt-card .note { margin: 4px 0; color: #555; }
 .rpt-card.poison .who { color: #2f6b2a; }
 .rpt-house { padding: 2px 6px; border-left: 3px solid #b9a67a; }
+
+/* a window made smaller (W14): below the size its parts need, the planner scrolls; lists keep a few rows; the done button stays in view */
+.rpt { overflow: hidden auto; }
+.rpt .cols { min-height: 240px; }
+.rpt section > .list { min-height: 84px; }
+.rpt > footer { position: sticky; bottom: -10px; z-index: 1; padding: 6px 0 10px; margin-bottom: -10px; background: #17140f; }
+[id^="rpt-planner-"].rpt-app { min-width: 560px; }
+/* a narrow column: a row's DC and buttons go under its name instead of squeezing it letter by letter */
+.rpt .list li { flex-wrap: wrap; } .rpt .list .nm { flex: 1 1 110px; }
+/* ---------------- (20261216) small windows: the sheet keeps the room its parts need and the window scrolls (parts were cut away with no scrollbar) ---------------- */
+.application.rpt-app:where(:has(> .window-resize-handle):not(.minimized)) { min-height: 240px; }
+#rpt-settings.application:not(.minimized) { min-width: 280px; }
+.application.rpt-popup:not(.minimized) { min-width: 280px; min-height: 160px; }
+.application.rpt-popup:not(.minimized) > .window-content { overflow: auto; }
+.application.rpt-popup > .window-content > .rpt-pop { min-width: 380px; min-height: 250px; }
